@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH -p normal
+#SBATCH -N 1
+#SBATCH --ntasks-per-node=40
+#SBATCH --cpus-per-task=1
+#SBATCH -t 10-00:00:00
+
+# 加载环境
+source /home/share/intel/bin/compilervars.sh intel64
+
+# 自定义输出文件名
+#SBATCH -o vasp.out   # 用户自定义输出文件名
+#SBATCH -e vasp.err    # 用户自定义错误文件名
+
+# VASP 可执行文件路径
+VASP_EXEC=/home/share/apps/vasp.5.4.4/bin/vasp_std
